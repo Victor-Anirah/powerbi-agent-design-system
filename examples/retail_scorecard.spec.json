@@ -29,13 +29,19 @@
         "kpi_2": { "entity": "_Measures", "property": "Win Rate", "svg": "KPI Progress Bar SVG" },
         "kpi_3": { "entity": "_Measures", "property": "Gross Margin", "svg": "KPI Progress Bar SVG" },
         "kpi_4": { "entity": "_Measures", "property": "At Risk Stores", "svg": "KPI Progress Bar SVG" },
-        "primary_trend": { "axis": "DimDate.YearMonth", "values": ["_Measures.Total Revenue", "_Measures.Target Revenue"] },
+        "primary_trend": {
+          "axis": "DimDate.YearMonth",
+          "columnValues": ["_Measures.Total Revenue"],
+          "lineValues": ["_Measures.Target Revenue"],
+          "tooltipPage": "store_tooltip"
+        },
         "driver_breakdown": { "axis": "DimRegion.RegionName", "values": ["_Measures.Variance vs Target"] },
         "watchlist_matrix": {
           "rows": ["DimStore.StoreName"],
           "values": ["_Measures.Status Pill SVG", "_Measures.Win Loss Split Bar SVG", "_Measures.Total Revenue"],
           "sortBy": "_Measures.Variance vs Target",
-          "sortDirection": "Ascending"
+          "sortDirection": "Ascending",
+          "tooltipPage": "store_tooltip"
         }
       }
     },
@@ -52,15 +58,15 @@
         "summary_strip": { "values": ["_Measures.Total Revenue", "_Measures.Win Rate", "_Measures.Variance vs Target"] },
         "wide_details_table": {
           "columns": [
-            "DimStore.StoreID",
-            "DimStore.StoreName",
-            "_Measures.Status Pill SVG",
-            "_Measures.Win Loss Split Bar SVG",
-            "_Measures.Total Revenue",
-            "_Measures.Target Revenue",
-            "_Measures.Variance vs Target",
-            "DimStore.ManagerName",
-            "DimRegion.RegionName"
+            { "ref": "DimStore.StoreID", "kind": "Column" },
+            { "ref": "DimStore.StoreName", "kind": "Column" },
+            { "ref": "_Measures.Status Pill SVG", "kind": "Measure" },
+            { "ref": "_Measures.Win Loss Split Bar SVG", "kind": "Measure" },
+            { "ref": "_Measures.Total Revenue", "kind": "Measure" },
+            { "ref": "_Measures.Target Revenue", "kind": "Measure" },
+            { "ref": "_Measures.Variance vs Target", "kind": "Measure" },
+            { "ref": "DimStore.ManagerName", "kind": "Column" },
+            { "ref": "DimRegion.RegionName", "kind": "Column" }
           ]
         }
       }
@@ -78,7 +84,13 @@
         "entity_trend": { "axis": "DimDate.YearMonth", "values": ["_Measures.Total Revenue", "_Measures.Peer Avg Revenue"] },
         "entity_mix": { "axis": "DimProduct.Category", "values": ["_Measures.Variance vs Target"] },
         "entity_transactions": {
-          "columns": ["FactSales.OrderID", "DimDate.Date", "DimProduct.ProductName", "_Measures.Total Revenue", "_Measures.Win Loss Split Bar SVG"]
+          "columns": [
+            { "ref": "FactSales.OrderID", "kind": "Column" },
+            { "ref": "DimDate.Date", "kind": "Column" },
+            { "ref": "DimProduct.ProductName", "kind": "Column" },
+            { "ref": "_Measures.Total Revenue", "kind": "Measure" },
+            { "ref": "_Measures.Win Loss Split Bar SVG", "kind": "Measure" }
+          ]
         }
       }
     },

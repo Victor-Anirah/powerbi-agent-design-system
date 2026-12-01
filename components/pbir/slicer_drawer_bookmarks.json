@@ -22,15 +22,43 @@
       "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
       "name": "bm_slicer_open",
       "displayName": "Filters Open",
-      "options": { "targetVisualNames": ["grp_slicer_drawer"], "suppressData": true, "suppressActiveSection": true },
-      "explorationState": { "activeSection": "exec_summary", "sections": { "exec_summary": { "visualContainerGroups": { "grp_slicer_drawer": { "isHidden": false } } } } }
+      "options": {
+        "applyOnlyToTargetVisuals": true,
+        "targetVisualNames": ["grp_slicer_drawer"],
+        "suppressData": true,
+        "suppressActiveSection": true
+      },
+      "explorationState": {
+        "version": "1.0",
+        "activeSection": "exec_summary",
+        "sections": {
+          "exec_summary": {
+            "visualContainers": {},
+            "visualContainerGroups": { "grp_slicer_drawer": { "isHidden": false } }
+          }
+        }
+      }
     },
     {
       "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
       "name": "bm_slicer_closed",
       "displayName": "Filters Closed",
-      "options": { "targetVisualNames": ["grp_slicer_drawer"], "suppressData": true, "suppressActiveSection": true },
-      "explorationState": { "activeSection": "exec_summary", "sections": { "exec_summary": { "visualContainerGroups": { "grp_slicer_drawer": { "isHidden": true } } } } }
+      "options": {
+        "applyOnlyToTargetVisuals": true,
+        "targetVisualNames": ["grp_slicer_drawer"],
+        "suppressData": true,
+        "suppressActiveSection": true
+      },
+      "explorationState": {
+        "version": "1.0",
+        "activeSection": "exec_summary",
+        "sections": {
+          "exec_summary": {
+            "visualContainers": {},
+            "visualContainerGroups": { "grp_slicer_drawer": { "isHidden": true } }
+          }
+        }
+      }
     }
   ]
 }

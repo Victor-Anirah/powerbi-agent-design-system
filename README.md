@@ -2,7 +2,9 @@
 
 An open-source, hackathon-grade **Power BI Design System, Analytical Storytelling Rulebook, DAX SVG Component Library, and PBIR Layout Engine** built for AI agents (Databricks Genie, Claude Code, GitHub Copilot, Cursor) and senior BI developers.
 
-Point an AI agent at this repository via GitHub MCP, hand it your semantic model, a `brand.json`, and an optional background image (or wireframe/screenshot), and it can compile clean, executive-ready `.pbip` / PBIR reports on the first pass without burning token budgets on trial-and-error JSON guessing.
+Point an AI agent at this repository via GitHub MCP, hand it your semantic model, a `brand.json`, and an optional background image (or wireframe/screenshot), and it compiles modular `.pbip` / PBIR reports validated offline against Microsoft's published PBIR JSON schemas.
+
+> **Current Status:** All compiled PBIR JSON files (`definition.pbir`, `.platform`, `report.json`, `pages.json`, `page.json`, `visual.json`, `bookmarks.json`, `*.bookmark.json`, `definition.pbism`) and Deneb Vega-Lite v5 specs pass offline schema validation against Microsoft's published schemas (`validator/schemas/`). Live Power BI Desktop open/round-trip verification is the next milestone before tagging v1.0.
 
 ## What Is Inside
 

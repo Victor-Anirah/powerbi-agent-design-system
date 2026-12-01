@@ -6,10 +6,11 @@ Usage:
 import argparse
 import json
 from pathlib import Path
-from PIL import Image
 
 
-def detect_zones(image_path: str, canvas_w: int = 1280, canvas_h: int = 720, padding: int = 14) -> dict:
+def detect_zones(image_path: str, canvas_w: int = 1280, canvas_h: int = 720, padding: int = 14, gutter: int = 12) -> dict:
+    from PIL import Image
+
     img = Image.open(image_path).convert("L")
     w, h = img.size
     pixels = img.load()
@@ -30,10 +31,15 @@ def detect_zones(image_path: str, canvas_w: int = 1280, canvas_h: int = 720, pad
         return {
             "detected": False,
             "note": "No distinct light content panel detected; falling back to full_canvas safe zone.",
+            "source_image_size": {"width": w, "height": h},
+            "canvas": {"width": canvas_w, "height": canvas_h},
+            "gutter": gutter,
             "zones": {
+                "nav_rail": None,
+                "header_bar": {"x": padding, "y": 14, "width": canvas_w - 2 * padding, "height": 50},
                 "content_canvas": {"x": padding, "y": 72, "width": canvas_w - 2 * padding, "height": canvas_h - 108},
-                "footer_strip": {"x": padding, "y": canvas_h - 32, "width": canvas_w - 2 * padding, "height": 26}
-            }
+                "footer_strip": {"x": padding, "y": canvas_h - 32, "width": canvas_w - 2 * padding, "height": 26},
+            },
         }
 
     # Trim 1st/99th percentile to ignore stray white pixels (such as stars/logos on dark sidebars)
@@ -56,13 +62,13 @@ def detect_zones(image_path: str, canvas_w: int = 1280, canvas_h: int = 720, pad
 
     header_h = 52
     footer_h = 26
-    content_y = box_y + header_h + 8
-    content_h = box_h - header_h - footer_h - 14
+    content_y = box_y + header_h + gutter
+    content_h = box_h - header_h - footer_h - (2 * gutter)
 
     zones = {
         "header_bar": {"x": box_x, "y": box_y, "width": box_w, "height": header_h},
         "content_canvas": {"x": box_x, "y": content_y, "width": box_w, "height": content_h},
-        "footer_strip": {"x": box_x, "y": box_bottom - footer_h, "width": box_w, "height": footer_h}
+        "footer_strip": {"x": box_x, "y": box_bottom - footer_h, "width": box_w, "height": footer_h},
     }
 
     # If the content box starts meaningfully to the right, expose the left navigation rail
@@ -72,15 +78,17 @@ def detect_zones(image_path: str, canvas_w: int = 1280, canvas_h: int = 720, pad
             "x": 12,
             "y": 110,
             "width": rail_width - 24,
-            "height": canvas_h - 180
+            "height": canvas_h - 180,
         }
+    else:
+        zones["nav_rail"] = None
 
     return {
         "detected": True,
         "source_image_size": {"width": w, "height": h},
         "canvas": {"width": canvas_w, "height": canvas_h},
-        "gutter": 12,
-        "zones": zones
+        "gutter": gutter,
+        "zones": zones,
     }
 
 

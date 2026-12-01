@@ -77,7 +77,7 @@ def build_theme(brand: dict) -> dict:
                     "total": [{"backColor": {"solid": {"color": c["canvas"]}}, "fontColor": {"solid": {"color": c["textPrimary"]}}, "bold": True}]
                 },
                 "Table Compact": {
-                    "grid": [{"rowPadding": 3, "imageHeight": 18, "imageWidth": 120, "gridHorizontal": True, "gridHorizontalColor": {"solid": {"color": c["track"]}}, "gridVertical": False}],
+                    "grid": [{"rowPadding": 4, "imageHeight": 18, "imageWidth": 120, "gridHorizontal": True, "gridHorizontalColor": {"solid": {"color": c["track"]}}, "gridVertical": False}],
                     "values": [{"fontSize": 9, "backColor": {"solid": {"color": c["surface"]}}, "backColorSecondary": {"solid": {"color": c["canvas"]}}}]
                 },
                 "Table Airy": {
@@ -146,11 +146,22 @@ def build_tmdl_tokens(brand: dict) -> str:
     lines = [
         "table _DesignTokens",
         "\tlineageTag: 00000000-0000-0000-0000-000000000101",
+        "",
+        "\tcolumn Token",
+        "\t\tdataType: string",
+        "\t\tisHidden",
+        "\t\tlineageTag: 00000000-0000-0000-0000-000000000102",
+        "\t\tsummarizeBy: none",
+        "\t\tsourceColumn: Token",
         ""
     ]
     for name, hex_val in token_map:
-        lines.append(f"\tmeasure '{name}' = \"{hex_val}\"")
-        lines.append("\t\tdisplayFolder: Design Tokens")
+        encoded = hex_val.replace("#", "%23")
+        lines.append(f"\tmeasure '{name}' = \"{encoded}\"")
+        lines.append("\t\tdisplayFolder: Design Tokens (SVG)")
+        lines.append("")
+        lines.append(f"\tmeasure '{name} Hex' = \"{hex_val}\"")
+        lines.append("\t\tdisplayFolder: Design Tokens (Native)")
         lines.append("")
     lines.extend([
         "\tpartition _DesignTokens = calculated",

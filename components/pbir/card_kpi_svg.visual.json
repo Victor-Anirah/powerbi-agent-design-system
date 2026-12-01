@@ -31,8 +31,14 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "_blueprintNotes": {
-    "svgSlot": "Bind '_Measures.KPI Progress Bar SVG' to the New Card Image slot (DataCategory: ImageUrl) and '_Measures.YoY Delta Label' to Reference Labels.",
-    "themePreset": "cardVisual default (accent bar left 4px, rounded 8px border)."
-  }
+  "annotations": [
+    {
+      "name": "svgSlot",
+      "value": "Bind '_Measures.KPI Progress Bar SVG' to the New Card Image slot (DataCategory: ImageUrl) and '_Measures.YoY Delta Label' to Reference Labels."
+    },
+    {
+      "name": "themePreset",
+      "value": "cardVisual default (accent bar left 4px, rounded 8px border)."
+    }
+  ]
 }

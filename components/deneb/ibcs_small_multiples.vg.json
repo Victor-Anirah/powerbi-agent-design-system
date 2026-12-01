@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "IBCS Unified-Scale Small Multiples (Actual solid line vs Plan dashed line across Regions or Stores).",
   "data": { "name": "dataset" },
+  "columns": 3,
   "facet": {
     "field": "Entity",
     "type": "nominal",
-    "columns": 3,
     "header": { "title": null, "labelFont": "Segoe UI", "labelFontSize": 10.5, "labelFontWeight": "bold", "labelAlign": "left" }
   },
   "spec": {

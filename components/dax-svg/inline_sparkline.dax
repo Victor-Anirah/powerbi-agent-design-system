@@ -2,18 +2,29 @@
 // COMPONENT: Inline Trend Sparkline with Last-Point Dot (Token-Aware DAX SVG)
 // USAGE: Executive Matrix / Scorecard trend column (expects DimDate[YearMonth])
 // DATA CATEGORY: ImageUrl
+// MODEL CONTRACT (substitute before use):
+//   Date column    : 'DimDate'[YearMonth]
+//   Measures       : [Actual Value]
+//   Token measures : [Token Positive], [Token Negative]
 // ============================================================================
 Inline Sparkline SVG =
+VAR _BasePeriods =
+    FILTER(
+        ADDCOLUMNS(
+            VALUES('DimDate'[YearMonth]),
+            "@Val", [Actual Value]
+        ),
+        NOT ISBLANK([@Val])
+    )
 VAR _Periods =
     ADDCOLUMNS(
-        SUMMARIZE(ALLSELECTED('DimDate'), 'DimDate'[YearMonth]),
-        "@Val", [Actual Value],
-        "@Rank", RANKX(ALLSELECTED('DimDate'[YearMonth]), 'DimDate'[YearMonth], , ASC, DENSE)
+        _BasePeriods,
+        "@Rank", RANKX(_BasePeriods, 'DimDate'[YearMonth], , ASC, DENSE)
     )
 VAR _Count = COUNTROWS(_Periods)
 VAR _MinVal = MINX(_Periods, [@Val])
 VAR _MaxVal = MAXX(_Periods, [@Val])
-VAR _Range = MAX(_MaxVal - _MinVal, 0.0001)
+VAR _Range = _MaxVal - _MinVal
 VAR _W = 110
 VAR _H = 22
 VAR _Pad = 4
@@ -21,15 +32,16 @@ VAR _Points =
     CONCATENATEX(
         _Periods,
         VAR _X = _Pad + DIVIDE([@Rank] - 1, MAX(_Count - 1, 1)) * (_W - 2 * _Pad)
-        VAR _Y = (_H - _Pad) - DIVIDE([@Val] - _MinVal, _Range) * (_H - 2 * _Pad)
-        RETURN ROUND(_X, 1) & "," & ROUND(_Y, 1),
-        " ",
+        VAR _Y = IF(_Range = 0, _H / 2, (_H - _Pad) - DIVIDE([@Val] - _MinVal, _Range) * (_H - 2 * _Pad))
+        RETURN FORMAT(ROUND(_X, 1), "0.#", "en-US") & "," & FORMAT(ROUND(_Y, 1), "0.#", "en-US"),
+        "%20",
         [@Rank], ASC
     )
 VAR _LastVal = MAXX(FILTER(_Periods, [@Rank] = _Count), [@Val])
 VAR _FirstVal = MAXX(FILTER(_Periods, [@Rank] = 1), [@Val])
 VAR _LineColor = IF(_LastVal >= _FirstVal, [Token Positive], [Token Negative])
-VAR _LastY = (_H - _Pad) - DIVIDE(_LastVal - _MinVal, _Range) * (_H - 2 * _Pad)
+VAR _LastY = IF(_Range = 0, _H / 2, (_H - _Pad) - DIVIDE(_LastVal - _MinVal, _Range) * (_H - 2 * _Pad))
+VAR _LastYStr = FORMAT(ROUND(_LastY, 1), "0.#", "en-US")
 RETURN
 IF(
     _Count < 2,
@@ -37,6 +49,6 @@ IF(
     "data:image/svg+xml;utf8," &
     "<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>" &
         "<polyline fill='none' stroke='" & _LineColor & "' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' points='" & _Points & "'/>" &
-        "<circle cx='" & (_W - _Pad) & "' cy='" & ROUND(_LastY, 1) & "' r='2.8' fill='" & _LineColor & "'/>" &
+        "<circle cx='" & (_W - _Pad) & "' cy='" & _LastYStr & "' r='2.8' fill='" & _LineColor & "'/>" &
     "</svg>"
 )

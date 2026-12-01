@@ -2,25 +2,36 @@
 // COMPONENT: IBCS Actual vs. Target Variance Bullet Bar (Token-Aware DAX SVG)
 // USAGE: Executive Watchlist or Financial Matrix
 // DATA CATEGORY: ImageUrl
+// MODEL CONTRACT (substitute before use):
+//   Entity column  : 'DimEntity'[EntityName]
+//   Measures       : [Actual Value], [Target Value]
+//   Token measures : [Token Primary], [Token Positive], [Token Negative], [Token Track]
 // ============================================================================
 Variance Bullet Bar SVG =
 VAR _Actual = [Actual Value]
 VAR _Target = [Target Value]
-VAR _MaxScale = MAX(MAXX(ALLSELECTED('DimEntity'[EntityName]), MAX([Actual Value], [Target Value])), 1)
+VAR _MaxScale = MAX(MAXX(ALLSELECTED('DimEntity'[EntityName]), MAX(MAX([Actual Value], [Target Value]), 0)), 1)
 VAR _BarMaxW = 105
-VAR _ActualW = ROUND(DIVIDE(_Actual, _MaxScale, 0) * _BarMaxW, 1)
-VAR _TargetX = ROUND(DIVIDE(_Target, _MaxScale, 0) * _BarMaxW, 1)
+VAR _ActualW = MAX(ROUND(DIVIDE(MAX(_Actual, 0), _MaxScale, 0) * _BarMaxW, 1), 0)
+VAR _TargetX = MIN(MAX(ROUND(DIVIDE(_Target, _MaxScale, 0) * _BarMaxW, 1), 0), _BarMaxW)
+VAR _ActualWStr = FORMAT(_ActualW, "0.#", "en-US")
+VAR _TargetXStr = FORMAT(_TargetX, "0.#", "en-US")
 VAR _IsGood = _Actual >= _Target
 VAR _VarColor = IF(_IsGood, [Token Positive], [Token Negative])
 VAR _Primary = [Token Primary]
 VAR _Track = [Token Track]
+VAR _DeltaPct = IF(OR(ISBLANK(_Target), _Target = 0), BLANK(), DIVIDE(_Actual - _Target, _Target))
 RETURN
-"data:image/svg+xml;utf8," &
-"<svg xmlns='http://www.w3.org/2000/svg' width='140' height='22' viewBox='0 0 140 22'>" &
-    "<rect x='0' y='5' width='" & _BarMaxW & "' height='12' rx='2' fill='" & _Track & "'/>" &
-    "<rect x='0' y='7' width='" & _ActualW & "' height='8' rx='2' fill='" & _Primary & "'/>" &
-    "<line x1='" & _TargetX & "' y1='3' x2='" & _TargetX & "' y2='19' stroke='" & _VarColor & "' stroke-width='2.5'/>" &
-    "<text x='110' y='14.5' font-family='Segoe UI, sans-serif' font-size='9.5' font-weight='600' fill='" & _VarColor & "'>" &
-        FORMAT(DIVIDE(_Actual - _Target, _Target, 0), "+0.0%;-0.0%;0.0%") &
-    "</text>" &
-"</svg>"
+IF(
+    ISBLANK(_DeltaPct),
+    BLANK(),
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' width='146' height='22' viewBox='0 0 146 22'>" &
+        "<rect x='0' y='5' width='" & _BarMaxW & "' height='12' rx='2' fill='" & _Track & "'/>" &
+        "<rect x='0' y='7' width='" & _ActualWStr & "' height='8' rx='2' fill='" & _Primary & "'/>" &
+        "<line x1='" & _TargetXStr & "' y1='3' x2='" & _TargetXStr & "' y2='19' stroke='" & _VarColor & "' stroke-width='2.5'/>" &
+        "<text x='110' y='14.5' font-family='Segoe%20UI,sans-serif' font-size='9.5' font-weight='600' fill='" & _VarColor & "'>" &
+            FORMAT(_DeltaPct, "+0.0%;-0.0%;0.0%") &
+        "</text>" &
+    "</svg>"
+)

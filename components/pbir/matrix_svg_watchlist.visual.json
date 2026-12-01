@@ -74,8 +74,14 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "_blueprintNotes": {
-    "sortingRule": "Sorted Ascending by Variance vs Target so the worst-performing stores/agents surface at the top.",
-    "drillThrough": "Right-click any EntityName row to drill through to the Entity Detail page."
-  }
+  "annotations": [
+    {
+      "name": "sortingRule",
+      "value": "Sorted Ascending by Variance vs Target so the worst-performing stores/agents surface at the top."
+    },
+    {
+      "name": "drillThrough",
+      "value": "Right-click any EntityName row to drill through to the Entity Detail page."
+    }
+  ]
 }

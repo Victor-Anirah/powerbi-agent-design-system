@@ -5,7 +5,7 @@
   "canvas": { "width": 320, "height": 240 },
   "purpose": "Compact 320x240 hover tooltip page wired to Executive Watchlist rows and trend bars.",
   "slots": [
-    { "id": "tt_header", "zone": "tooltip_canvas", "visualType": "cardVisual", "note": "Entity Name + Status Pill", "x": 12, "y": 10, "width": 296, "height": 42 },
+    { "id": "tt_header", "zone": "tooltip_canvas", "visualType": "cardVisual", "note": "Entity Name + Status Pill", "x": 12, "y": 10, "width": 296, "height": 40 },
     { "id": "tt_kpi_actual", "zone": "tooltip_canvas", "visualType": "cardVisual", "svg": "variance_bullet_bar.dax", "x": 12, "y": 58, "width": 144, "height": 64 },
     { "id": "tt_kpi_winrate", "zone": "tooltip_canvas", "visualType": "cardVisual", "svg": "win_loss_split_bar.dax", "x": 164, "y": 58, "width": 144, "height": 64 },
     { "id": "tt_spark_trend", "zone": "tooltip_canvas", "visualType": "lineChart", "note": "6-month mini trend", "x": 12, "y": 130, "width": 296, "height": 98 }

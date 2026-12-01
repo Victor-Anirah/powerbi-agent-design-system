@@ -2,13 +2,17 @@
 // COMPONENT: KPI Loading / Progress Bar (Token-Aware DAX SVG)
 // USAGE: New Card visual (Image slot) or Table/Matrix column
 // DATA CATEGORY: ImageUrl
+// MODEL CONTRACT (substitute before use):
+//   Measures       : [Actual Value], [Target Value]
+//   Token measures : [Token Positive], [Token Accent], [Token Warning], [Token Negative], [Token Track], [Token Text]
 // ============================================================================
 KPI Progress Bar SVG =
-VAR _PctRaw = DIVIDE([Actual Value], [Target Value], 0)
+VAR _Target = [Target Value]
+VAR _PctRaw = IF(OR(ISBLANK(_Target), _Target = 0), BLANK(), DIVIDE([Actual Value], _Target))
 VAR _PctClamped = MIN(MAX(_PctRaw, 0), 1)
 VAR _Width = 140
 VAR _Height = 20
-VAR _BarWidth = ROUND(_PctClamped * 96, 1)
+VAR _BarWidthStr = FORMAT(ROUND(_PctClamped * 96, 1), "0.#", "en-US")
 VAR _FillColor =
     SWITCH(
         TRUE(),
@@ -21,9 +25,13 @@ VAR _TrackColor = [Token Track]
 VAR _TextColor = [Token Text]
 VAR _Label = FORMAT(_PctRaw, "0%")
 RETURN
-"data:image/svg+xml;utf8," &
-"<svg xmlns='http://www.w3.org/2000/svg' width='" & _Width & "' height='" & _Height & "' viewBox='0 0 " & _Width & " " & _Height & "'>" &
-    "<rect x='0' y='5' width='96' height='10' rx='5' fill='" & _TrackColor & "'/>" &
-    "<rect x='0' y='5' width='" & _BarWidth & "' height='10' rx='5' fill='" & _FillColor & "'/>" &
-    "<text x='102' y='13.5' font-family='Segoe UI, sans-serif' font-size='10' font-weight='600' fill='" & _TextColor & "'>" & _Label & "</text>" &
-"</svg>"
+IF(
+    ISBLANK(_PctRaw),
+    BLANK(),
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' width='" & _Width & "' height='" & _Height & "' viewBox='0 0 " & _Width & " " & _Height & "'>" &
+        "<rect x='0' y='5' width='96' height='10' rx='5' fill='" & _TrackColor & "'/>" &
+        "<rect x='0' y='5' width='" & _BarWidthStr & "' height='10' rx='5' fill='" & _FillColor & "'/>" &
+        "<text x='102' y='13.5' font-family='Segoe%20UI,sans-serif' font-size='10' font-weight='600' fill='" & _TextColor & "'>" & _Label & "</text>" &
+    "</svg>"
+)

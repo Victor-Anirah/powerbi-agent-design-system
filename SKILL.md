@@ -45,7 +45,8 @@ Read `rules/STORYTELLING_RULES.md` and `rules/VISUAL_SELECTION_MATRIX.md` before
   - IBCS Actual vs. Target bullet bars (`variance_bullet_bar.dax`)
   - Inline sparklines (`inline_sparkline.dax`)
   - Status & delta pills (`status_pill.dax`)
-- Reserve the bottom **28px footer strip** of every page for data provenance footnotes (`footer_provenance.visual.json`): Last Refresh timestamp, key metric formulas, and scope exclusions.
+- Reserve the bottom **26px footer strip** of every page for data provenance footnotes (`footer_provenance.visual.json`): Last Refresh timestamp, key metric formulas, and scope exclusions.
+- Before emitting any DAX SVG measure from `components/dax-svg/`, rewrite every line in its `MODEL CONTRACT` header against the live semantic model.
 
 ## Step 4: Generate Modular PBIR + TMDL (Save Tokens!)
 
