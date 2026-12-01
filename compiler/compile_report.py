@@ -140,6 +140,12 @@ def build_visual_json(slot: dict, pos: dict, page_spec: dict, provenance: dict, 
     elif vtype == "slicer" and binding:
         ref = f"{binding['entity']}.{binding['property']}"
         visual_obj["query"] = {"queryState": {"Values": {"projections": [field_projection(ref, "Column")]}}}
+        visual_obj["objects"] = {
+            "data": [{"properties": {"mode": {"expr": {"Literal": {"Value": "'Dropdown'"}}}}}],
+            "general": [{"properties": {"orientation": {"expr": {"Literal": {"Value": "0D"}}}}}],
+            "header": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#E2E8F0'"}}}}}, "textSize": {"expr": {"Literal": {"Value": "9D"}}}}}],
+            "items": [{"properties": {"fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0F172A'"}}}}}, "background": {"solid": {"color": {"expr": {"Literal": {"Value": "'#FFFFFF'"}}}}}, "textSize": {"expr": {"Literal": {"Value": "9D"}}}}}]
+        }
     elif vtype == "pivotTable" and binding:
         qstate = {}
         if binding.get("rows"):
@@ -378,24 +384,17 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
         }
         (bm_dir / "bookmarks.json").write_text(json.dumps(bm_meta, indent=2), encoding="utf-8")
 
-    # 4. version.json + report.json (C3: includes required reportVersionAtImport)
+    # 4. version.json (written now; report.json written after pages so all RegisteredResources images are listed)
     version_json = {
         "$schema": f"{SCHEMA_BASE}/versionMetadata/1.0.0/schema.json",
         "version": "2.0.0"
     }
     (def_dir / "version.json").write_text(json.dumps(version_json, indent=2), encoding="utf-8")
 
-    report_json = {
-        "$schema": f"{SCHEMA_BASE}/report/2.0.0/schema.json",
-        "themeCollection": {
-            "customTheme": {
-                "name": "theme.json",
-                "type": "RegisteredResources",
-                "reportVersionAtImport": "5.55"
-            }
-        }
-    }
-    (def_dir / "report.json").write_text(json.dumps(report_json, indent=2), encoding="utf-8")
+    registered_items = [
+        {"name": "theme.json", "path": "theme.json", "type": "CustomTheme"}
+    ]
+    registered_names = {"theme.json"}
 
     # 5. Compile each page from its archetype
     page_order = []
@@ -439,6 +438,9 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
             bg_dest = res_dir / bg_src.name
             if not bg_dest.exists():
                 shutil.copy2(bg_src, bg_dest)
+            if bg_src.name not in registered_names:
+                registered_items.append({"name": bg_src.name, "path": bg_src.name, "type": "Image"})
+                registered_names.add(bg_src.name)
             page_json["objects"] = {
                 "background": [{
                     "properties": {
@@ -524,6 +526,26 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
             sv_dir = vdir / slot["id"]
             sv_dir.mkdir(parents=True, exist_ok=True)
             (sv_dir / "visual.json").write_text(json.dumps(vjson, indent=2), encoding="utf-8")
+
+    # Write report.json with RegisteredResources package (theme + all page background images)
+    report_json = {
+        "$schema": f"{SCHEMA_BASE}/report/2.0.0/schema.json",
+        "themeCollection": {
+            "customTheme": {
+                "name": "theme.json",
+                "type": "RegisteredResources",
+                "reportVersionAtImport": "5.55"
+            }
+        },
+        "resourcePackages": [
+            {
+                "name": "RegisteredResources",
+                "type": "RegisteredResources",
+                "items": registered_items
+            }
+        ]
+    }
+    (def_dir / "report.json").write_text(json.dumps(report_json, indent=2), encoding="utf-8")
 
     pages_manifest = {
         "$schema": f"{SCHEMA_BASE}/pagesMetadata/1.0.0/schema.json",
