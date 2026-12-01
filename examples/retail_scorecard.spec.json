@@ -1,6 +1,7 @@
 {
   "reportName": "Executive_Retail_Scorecard",
   "layout": "left_rail",
+  "railMode": "slicers",
   "backgroundImage": null,
   "brandFile": "tokens/brand.example.json",
   "slicerDrawer": true,

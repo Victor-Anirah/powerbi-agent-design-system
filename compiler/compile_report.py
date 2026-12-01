@@ -14,6 +14,7 @@ Usage:
 """
 import argparse
 import json
+import shutil
 import sys
 import uuid
 from pathlib import Path
@@ -103,23 +104,30 @@ def build_visual_json(slot: dict, pos: dict, page_spec: dict, provenance: dict, 
                 f"Data as of: [{provenance.get('refreshMeasure', 'Last Refresh')}]  |  "
                 f"{provenance.get('definition', '')}  |  {provenance.get('exclusions', '')}"
             )
-            font_size = "8.5pt"
-            color = "#64748B"
-        else:
-            text = f"{page_spec.get('title', page_spec['displayName'])}  |  {page_spec.get('subtitle', '')}"
-            font_size = "15pt"
-            color = "#0F172A"
-        visual_obj["objects"] = {
-            "general": [{
-                "properties": {
-                    "paragraphs": [{
-                        "textRuns": [{
-                            "value": text,
-                            "textStyle": {"fontFamily": "Segoe UI", "fontSize": font_size, "color": color}
-                        }]
-                    }]
-                }
+            paragraphs = [{
+                "textRuns": [{
+                    "value": text,
+                    "textStyle": {"fontFamily": "Segoe UI", "fontSize": "8.5pt", "color": "#64748B"}
+                }]
             }]
+        else:
+            title = page_spec.get("title", page_spec["displayName"])
+            subtitle = page_spec.get("subtitle", "")
+            paragraphs = [{
+                "textRuns": [{
+                    "value": title,
+                    "textStyle": {"fontFamily": "Segoe UI Semibold", "fontSize": "13pt", "color": "#0F172A"}
+                }]
+            }]
+            if subtitle:
+                paragraphs.append({
+                    "textRuns": [{
+                        "value": subtitle,
+                        "textStyle": {"fontFamily": "Segoe UI", "fontSize": "9pt", "color": "#64748B"}
+                    }]
+                })
+        visual_obj["objects"] = {
+            "general": [{"properties": {"paragraphs": paragraphs}}]
         }
     elif vtype == "cardVisual" and binding:
         projs = []
@@ -169,6 +177,15 @@ def build_visual_json(slot: dict, pos: dict, page_spec: dict, provenance: dict, 
         if binding.get("values"):
             qstate["Y"] = {"projections": [field_projection(v, "Measure") for v in binding["values"]]}
         visual_obj["query"] = {"queryState": qstate}
+    elif vtype == "pageNavigator":
+        visual_obj["objects"] = {
+            "layout": [{
+                "properties": {
+                    "orientation": {"expr": {"Literal": {"Value": "1D"}}},
+                    "cellPadding": {"expr": {"Literal": {"Value": "6D"}}}
+                }
+            }]
+        }
     elif vtype == "actionButton":
         link = {"show": True}
         action = slot.get("action", "Back")
@@ -230,13 +247,16 @@ def build_field_parameter_tmdl(field_params: list) -> str:
     """Template Metric Switcher.tmdl from components/tmdl/field_parameter_metrics.tmdl so both stay in sync."""
     template_path = ROOT / "components" / "tmdl" / "field_parameter_metrics.tmdl"
     lines = template_path.read_text(encoding="utf-8").splitlines()
-    # Keep everything up to the 'source =' opening brace, then inject rows
+    # Keep everything up to the 'source =' opening brace (not ParameterMetadata's brace), then inject rows
     header_lines = []
+    saw_source = False
     for line in lines:
         if line.strip().startswith("//"):
             continue
         header_lines.append(line)
-        if line.strip() == "{":
+        if line.strip().startswith("source ="):
+            saw_source = True
+        elif saw_source and line.strip() == "{":
             break
     rows = []
     for idx, fp in enumerate(field_params):
@@ -358,7 +378,13 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
         }
         (bm_dir / "bookmarks.json").write_text(json.dumps(bm_meta, indent=2), encoding="utf-8")
 
-    # 4. report.json (C3: includes required reportVersionAtImport)
+    # 4. version.json + report.json (C3: includes required reportVersionAtImport)
+    version_json = {
+        "$schema": f"{SCHEMA_BASE}/versionMetadata/1.0.0/schema.json",
+        "version": "2.0.0"
+    }
+    (def_dir / "version.json").write_text(json.dumps(version_json, indent=2), encoding="utf-8")
+
     report_json = {
         "$schema": f"{SCHEMA_BASE}/report/2.0.0/schema.json",
         "themeCollection": {
@@ -374,6 +400,7 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
     # 5. Compile each page from its archetype
     page_order = []
     provenance = spec.get("provenance", {})
+    rail_mode = spec.get("railMode", "navigation")  # "navigation" or "slicers"
 
     for page_spec in spec["pages"]:
         pid = page_spec["id"]
@@ -392,6 +419,8 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
 
         pdir = pages_dir / pid
         vdir = pdir / "visuals"
+        if vdir.exists():
+            shutil.rmtree(vdir)
         vdir.mkdir(parents=True, exist_ok=True)
 
         page_json = {
@@ -402,6 +431,36 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
             "width": page_layout["canvas"]["width"],
             "height": page_layout["canvas"]["height"]
         }
+
+        # Optional per-page or report-level background image embedded in RegisteredResources
+        page_bg_str = page_spec.get("backgroundImage") or (None if is_tooltip else bg_path)
+        if page_bg_str and Path(page_bg_str).exists():
+            bg_src = Path(page_bg_str)
+            bg_dest = res_dir / bg_src.name
+            if not bg_dest.exists():
+                shutil.copy2(bg_src, bg_dest)
+            page_json["objects"] = {
+                "background": [{
+                    "properties": {
+                        "image": {
+                            "image": {
+                                "name": {"expr": {"Literal": {"Value": f"'{bg_src.name}'"}}},
+                                "url": {
+                                    "expr": {
+                                        "ResourcePackageItem": {
+                                            "PackageName": "RegisteredResources",
+                                            "PackageType": 1,
+                                            "ItemName": bg_src.name
+                                        }
+                                    }
+                                },
+                                "scaling": {"expr": {"Literal": {"Value": "'Fit'"}}}
+                            }
+                        },
+                        "transparency": {"expr": {"Literal": {"Value": "0D"}}}
+                    }
+                }]
+            }
         if is_tooltip:
             page_json["type"] = "Tooltip"
             page_json["visibility"] = "HiddenInViewMode"
@@ -427,15 +486,40 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
             }
         (pdir / "page.json").write_text(json.dumps(page_json, indent=2), encoding="utf-8")
 
-        for idx, slot in enumerate(archetype["slots"], start=1):
-            zname = slot.get("zone")
+        # When railMode == "slicers": drop pageNavigator, stack slicers in the left nav_rail, and widen header_title
+        slots_to_emit = []
+        slicer_stack_idx = 0
+        nav_zone = page_layout["zones"].get("nav_rail")
+        header_zone = page_layout["zones"].get("header_bar")
+        for slot in archetype["slots"]:
+            s = dict(slot)
+            if rail_mode == "slicers" and not is_tooltip and nav_zone:
+                if s["visualType"] == "pageNavigator":
+                    continue
+                if s["visualType"] == "slicer":
+                    s["zone"] = "nav_rail"
+                    s["x"] = nav_zone["x"]
+                    s["y"] = nav_zone["y"] + slicer_stack_idx * 68
+                    s["width"] = nav_zone["width"]
+                    s["height"] = 54
+                    slicer_stack_idx += 1
+                    slots_to_emit.append((s, {k: s[k] for k in ("x", "y", "width", "height")}))
+                    continue
+                if s["id"] == "header_title" and header_zone:
+                    s["width"] = header_zone["width"]
+                    slots_to_emit.append((s, {k: s[k] for k in ("x", "y", "width", "height")}))
+                    continue
+            zname = s.get("zone")
             pos = rescale_slot_to_zone(
-                slot,
+                s,
                 arch_base["zones"].get(zname),
                 page_layout["zones"].get(zname),
-                slot_id=slot["id"],
+                slot_id=s["id"],
                 zone_name=str(zname),
             )
+            slots_to_emit.append((s, pos))
+
+        for idx, (slot, pos) in enumerate(slots_to_emit, start=1):
             vjson = build_visual_json(slot, pos, page_spec, provenance, idx)
             sv_dir = vdir / slot["id"]
             sv_dir.mkdir(parents=True, exist_ok=True)
