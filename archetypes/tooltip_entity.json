@@ -1,6 +1,7 @@
 {
   "archetype": "tooltip_entity",
   "layout": "tooltip",
+  "fixedCanvas": true,
   "pageType": "Tooltip",
   "canvas": { "width": 320, "height": 240 },
   "purpose": "Compact 320x240 hover tooltip page wired to Executive Watchlist rows and trend bars.",

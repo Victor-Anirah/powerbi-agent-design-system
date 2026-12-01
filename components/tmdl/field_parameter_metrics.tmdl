@@ -11,18 +11,18 @@ table 'Metric Switcher'
 		lineageTag: 00000000-0000-0000-0000-000000000202
 		summarizeBy: none
 		sourceColumn: [Value1]
-		sortByColumn: 'Metric Order'
+		sortByColumn: MetricOrder
 
 		relatedColumnDetails
-			groupByColumn: 'Metric Fields'
+			groupByColumn: MetricFields
 
-	column 'Metric Fields'
+	column MetricFields
 		dataType: string
 		isHidden
 		lineageTag: 00000000-0000-0000-0000-000000000203
 		summarizeBy: none
 		sourceColumn: [Value2]
-		sortByColumn: 'Metric Order'
+		sortByColumn: MetricOrder
 
 		extendedProperty ParameterMetadata =
 			{
@@ -30,7 +30,7 @@ table 'Metric Switcher'
 			  "kind": 2
 			}
 
-	column 'Metric Order'
+	column MetricOrder
 		dataType: int64
 		isHidden
 		formatString: 0

@@ -1,6 +1,7 @@
 {
   "archetype": "mobile_executive",
   "layout": "mobile",
+  "fixedCanvas": true,
   "canvas": { "width": 320, "height": 1120 },
   "purpose": "Executive phone layout: top 3 KPIs stacked cleanly, primary trend chart, top-5 watchlist, and footnote.",
   "slots": [

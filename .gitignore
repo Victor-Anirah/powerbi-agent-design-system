@@ -8,6 +8,14 @@ local/
 *.local.json
 backgrounds/private/
 
+# Images: deny by default so no employer background or logo is ever tracked by accident
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+!docs/img/**
+
 # Internal multi-agent review log (kept local, not pushed to public GitHub)
 AGENT_REVIEW_LOG.md
 

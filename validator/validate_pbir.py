@@ -164,7 +164,7 @@ def main():
 
     # Validate report-level PBIR JSON files against official schemas
     json_targets = []
-    for rel in ("definition.pbir", ".platform", "definition/report.json", "definition/pages/pages.json", "definition/bookmarks/bookmarks.json"):
+    for rel in ("definition.pbir", ".platform", "definition/version.json", "definition/report.json", "definition/pages/pages.json", "definition/bookmarks/bookmarks.json"):
         p = target / rel
         if p.exists():
             json_targets.append((p, rel))

@@ -4,7 +4,7 @@ An open-source, hackathon-grade **Power BI Design System, Analytical Storytellin
 
 Point an AI agent at this repository via GitHub MCP, hand it your semantic model, a `brand.json`, and an optional background image (or wireframe/screenshot), and it compiles modular `.pbip` / PBIR reports validated offline against Microsoft's published PBIR JSON schemas.
 
-> **Current Status:** All compiled PBIR JSON files (`definition.pbir`, `.platform`, `report.json`, `pages.json`, `page.json`, `visual.json`, `bookmarks.json`, `*.bookmark.json`, `definition.pbism`) and Deneb Vega-Lite v5 specs pass offline schema validation against Microsoft's published schemas (`validator/schemas/`). Live Power BI Desktop open/round-trip verification is the next milestone before tagging v1.0.
+> **Current Status:** All 43 compiled PBIR JSON files (`definition.pbir`, `.platform`, `definition/version.json`, `report.json`, `pages.json`, `page.json`, `visual.json`, `bookmarks.json`, `*.bookmark.json`, `definition.pbism`) and both Deneb Vega-Lite v5 specs pass offline schema validation against Microsoft's 20 published PBIR schemas (`validator/schemas/`). The compiled `.pbip` opens live in Power BI Desktop (`v2.160.1151.0`) with all 4 pages rendering cleanly; visuals bind live once real semantic model tables back the spec's placeholder names.
 
 ## What Is Inside
 

@@ -411,7 +411,7 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
         is_tooltip = archetype.get("pageType") == "Tooltip"
         if is_tooltip:
             page_layout = layouts["tooltip"]
-        elif arch_layout_name != layout_name:
+        elif archetype.get("fixedCanvas"):
             page_layout = layouts[arch_layout_name]
         else:
             page_layout = target_layout
@@ -495,6 +495,9 @@ def compile_report(spec_path: Path, out_root: Path, bg_override: str = None, lay
         header_zone = page_layout["zones"].get("header_bar")
         for slot in archetype["slots"]:
             s = dict(slot)
+            # If the target layout has no nav_rail (e.g. full_canvas or dark fallback), drop pageNavigator cleanly
+            if s.get("zone") == "nav_rail" and not nav_zone:
+                continue
             if rail_mode == "slicers" and not is_tooltip and nav_zone:
                 if s["visualType"] == "pageNavigator":
                     continue
@@ -562,10 +565,15 @@ def main():
     parser.add_argument("--out", default="dist/compiled", help="Output directory for .pbip project")
     parser.add_argument("--background", default=None, help="Optional custom background image to auto-fit zones")
     parser.add_argument("--layout", default=None, help="Optional layout preset override (left_rail, top_header, full_canvas)")
+    parser.add_argument("--preview", action="store_true", help="Render 1280x720 preview PNGs into dist/previews after compiling")
     args = parser.parse_args()
 
     report_dir = compile_report(Path(args.spec), Path(args.out), args.background, args.layout)
     print(f"Compiled PBIP report -> {report_dir}")
+    if args.preview:
+        sys.path.insert(0, str(ROOT / "validator"))
+        from render_preview import render_report_previews
+        render_report_previews(report_dir, Path(args.out).parent / "previews")
 
 
 if __name__ == "__main__":

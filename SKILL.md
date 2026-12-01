@@ -54,12 +54,14 @@ Read `rules/STORYTELLING_RULES.md` and `rules/VISUAL_SELECTION_MATRIX.md` before
 - Clone verified visual skeletons from `components/pbir/` and swap only `name`, `position`, `queryState` projections, and titles.
 - Keep each `visual.json` small and schema-compliant (`visualContainer/2.x.0`).
 
-## Step 5: Validate Locally Before Delivering
+## Step 5: 2-Layer Self-Check Loop (Validate + Preview, Max 2 Passes)
 
-Always run the local validator before handing files back or uploading to SharePoint / Fabric:
+Always run the local validator and preview renderer before handing files back or uploading to SharePoint / Fabric:
 
 ```bash
-python validator/validate_pbir.py <path-to-report-folder> --layout left_rail
+python compiler/compile_report.py <spec.json> --out dist/compiled --preview
+python validator/validate_pbir.py dist/compiled/<ReportName>.Report --layout left_rail --strict-gutters
 ```
 
-Fix any coordinate overlaps, out-of-bounds visuals, missing footnotes, or schema errors locally. Never spend paid cloud/Genie agent turns debugging JSON syntax errors.
+1. **Layer 1 (0 LLM tokens):** Fix any schema, overlap, or gutter errors flagged by `validate_pbir.py` locally.
+2. **Layer 2 (Max 2 visual passes):** Inspect the rendered PNGs in `dist/previews/*.png` directly to verify margins, card heights, and visual hierarchy before delivering. Hard-cap at 2 visual passes so the loop never burns excessive tokens.
