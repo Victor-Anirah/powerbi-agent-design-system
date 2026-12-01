@@ -75,9 +75,9 @@ def detect_zones(image_path: str, canvas_w: int = 1280, canvas_h: int = 720, pad
     rail_width = round(x0 * sx)
     if rail_width >= 100:
         zones["nav_rail"] = {
-            "x": 12,
+            "x": 14,
             "y": 110,
-            "width": rail_width - 24,
+            "width": rail_width - 32,
             "height": canvas_h - 180,
         }
     else:

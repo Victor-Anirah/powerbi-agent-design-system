@@ -9,8 +9,8 @@
     { "id": "slicer_bar_1", "zone": "header_bar", "visualType": "slicer", "x": 704, "y": 16, "width": 175, "height": 46 },
     { "id": "slicer_bar_2", "zone": "header_bar", "visualType": "slicer", "x": 891, "y": 16, "width": 175, "height": 46 },
     { "id": "slicer_bar_3", "zone": "header_bar", "visualType": "slicer", "x": 1078, "y": 16, "width": 182, "height": 46 },
-    { "id": "summary_strip", "zone": "content_canvas", "visualType": "cardVisual", "note": "Compact 4-callout filtered summary row", "x": 212, "y": 76, "width": 1048, "height": 68 },
-    { "id": "wide_details_table", "zone": "content_canvas", "visualType": "tableEx", "themePreset": "Table Compact", "svg": "status_pill.dax", "x": 212, "y": 156, "width": 1048, "height": 514 },
+    { "id": "summary_strip", "zone": "content_canvas", "visualType": "cardVisual", "note": "Compact 3-callout filtered summary row (92px tall so 22pt values never clip)", "x": 212, "y": 76, "width": 1048, "height": 92 },
+    { "id": "wide_details_table", "zone": "content_canvas", "visualType": "tableEx", "themePreset": "Table Compact", "svg": "status_pill.dax", "x": 212, "y": 180, "width": 1048, "height": 490 },
     { "id": "footer_notes", "zone": "footer_strip", "visualType": "textbox", "x": 212, "y": 682, "width": 1048, "height": 26 }
   ]
 }
