@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "kpi_card_01",
+  "position": {
+    "x": 212,
+    "y": 78,
+    "z": 100,
+    "width": 253,
+    "height": 118,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Actual Value"
+                }
+              },
+              "queryRef": "_Measures.Actual Value",
+              "nativeQueryRef": "Actual Value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "_blueprintNotes": {
+    "svgSlot": "Bind '_Measures.KPI Progress Bar SVG' to the New Card Image slot (DataCategory: ImageUrl) and '_Measures.YoY Delta Label' to Reference Labels.",
+    "themePreset": "cardVisual default (accent bar left 4px, rounded 8px border)."
+  }
+}

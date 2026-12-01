@@ -1,0 +1,36 @@
+{
+  "pattern": "collapsible_slicer_drawer",
+  "description": "Pre-wired PBIR bookmark pair that toggles a right-side filter drawer without sacrificing Executive Summary canvas space.",
+  "drawerContainer": {
+    "groupName": "grp_slicer_drawer",
+    "x": 960,
+    "y": 0,
+    "width": 320,
+    "height": 720,
+    "z": 950,
+    "children": [
+      { "id": "drawer_bg", "visualType": "shape", "x": 960, "y": 0, "width": 320, "height": 720 },
+      { "id": "drawer_close_btn", "visualType": "actionButton", "action": "Bookmark", "targetBookmark": "bm_slicer_closed", "x": 1236, "y": 16, "width": 32, "height": 32 },
+      { "id": "drawer_slicer_1", "visualType": "slicer", "x": 980, "y": 68, "width": 280, "height": 64 },
+      { "id": "drawer_slicer_2", "visualType": "slicer", "x": 980, "y": 144, "width": 280, "height": 64 },
+      { "id": "drawer_slicer_3", "visualType": "slicer", "x": 980, "y": 220, "width": 280, "height": 64 },
+      { "id": "drawer_slicer_4", "visualType": "slicer", "x": 980, "y": 296, "width": 280, "height": 64 }
+    ]
+  },
+  "bookmarks": [
+    {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+      "name": "bm_slicer_open",
+      "displayName": "Filters Open",
+      "options": { "targetVisualNames": ["grp_slicer_drawer"], "suppressData": true, "suppressActiveSection": true },
+      "explorationState": { "activeSection": "exec_summary", "sections": { "exec_summary": { "visualContainerGroups": { "grp_slicer_drawer": { "isHidden": false } } } } }
+    },
+    {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+      "name": "bm_slicer_closed",
+      "displayName": "Filters Closed",
+      "options": { "targetVisualNames": ["grp_slicer_drawer"], "suppressData": true, "suppressActiveSection": true },
+      "explorationState": { "activeSection": "exec_summary", "sections": { "exec_summary": { "visualContainerGroups": { "grp_slicer_drawer": { "isHidden": true } } } } }
+    }
+  ]
+}

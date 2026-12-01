@@ -1,0 +1,28 @@
+// ============================================================================
+// COMPONENT: Win / Loss Ratio Split Bar (Token-Aware DAX SVG)
+// USAGE: Matrix or Table column (e.g., Sales Agents, Stores, Opportunities)
+// DATA CATEGORY: ImageUrl
+// ============================================================================
+Win Loss Split Bar SVG =
+VAR _Wins = [Won Count]
+VAR _Losses = [Lost Count]
+VAR _Total = _Wins + _Losses
+VAR _WinPct = DIVIDE(_Wins, _Total, 0)
+VAR _BarTotalW = 100
+VAR _WinW = ROUND(_WinPct * _BarTotalW, 1)
+VAR _LossW = _BarTotalW - _WinW
+VAR _WinColor = [Token Positive]
+VAR _LossColor = [Token Negative]
+VAR _TextColor = [Token Text]
+VAR _Label = FORMAT(_WinPct, "0%")
+RETURN
+IF(
+    _Total = 0,
+    BLANK(),
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' width='146' height='22' viewBox='0 0 146 22'>" &
+        "<rect x='0' y='6' width='" & _WinW & "' height='10' rx='3' fill='" & _WinColor & "'/>" &
+        "<rect x='" & (_WinW + 1) & "' y='6' width='" & MAX(_LossW - 1, 0) & "' height='10' rx='3' fill='" & _LossColor & "' opacity='0.82'/>" &
+        "<text x='106' y='14.5' font-family='Segoe UI, sans-serif' font-size='10' font-weight='600' fill='" & _TextColor & "'>" & _Label & "</text>" &
+    "</svg>"
+)

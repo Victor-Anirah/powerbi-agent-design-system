@@ -1,0 +1,33 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "IBCS Unified-Scale Small Multiples (Actual solid line vs Plan dashed line across Regions or Stores).",
+  "data": { "name": "dataset" },
+  "facet": {
+    "field": "Entity",
+    "type": "nominal",
+    "columns": 3,
+    "header": { "title": null, "labelFont": "Segoe UI", "labelFontSize": 10.5, "labelFontWeight": "bold", "labelAlign": "left" }
+  },
+  "spec": {
+    "width": 170,
+    "height": 95,
+    "layer": [
+      {
+        "mark": { "type": "line", "strokeDash": [4, 3], "color": "#94A3B8", "strokeWidth": 1.4 },
+        "encoding": {
+          "x": { "field": "Period", "type": "ordinal", "axis": { "title": null, "labelFontSize": 8.5 } },
+          "y": { "field": "Plan", "type": "quantitative", "axis": { "title": null, "gridColor": "#E2E8F0", "labelFontSize": 8.5 } }
+        }
+      },
+      {
+        "mark": { "type": "line", "color": "#0F294A", "strokeWidth": 2.2, "point": { "size": 24, "filled": true } },
+        "encoding": {
+          "x": { "field": "Period", "type": "ordinal" },
+          "y": { "field": "Actual", "type": "quantitative" }
+        }
+      }
+    ]
+  },
+  "resolve": { "scale": { "y": "shared" } },
+  "config": { "view": { "stroke": "#E2E8F0" } }
+}

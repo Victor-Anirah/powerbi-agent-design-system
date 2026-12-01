@@ -1,0 +1,14 @@
+{
+  "archetype": "mobile_executive",
+  "layout": "mobile",
+  "canvas": { "width": 320, "height": 1120 },
+  "purpose": "Executive phone layout: top 3 KPIs stacked cleanly, primary trend chart, top-5 watchlist, and footnote.",
+  "slots": [
+    { "id": "m_kpi_1", "zone": "content_canvas", "visualType": "cardVisual", "svg": "kpi_progress_bar.dax", "x": 10, "y": 10, "width": 300, "height": 110 },
+    { "id": "m_kpi_2", "zone": "content_canvas", "visualType": "cardVisual", "svg": "kpi_progress_bar.dax", "x": 10, "y": 130, "width": 300, "height": 110 },
+    { "id": "m_kpi_3", "zone": "content_canvas", "visualType": "cardVisual", "svg": "kpi_progress_bar.dax", "x": 10, "y": 250, "width": 300, "height": 110 },
+    { "id": "m_trend", "zone": "content_canvas", "visualType": "lineClusteredColumnComboChart", "x": 10, "y": 370, "width": 300, "height": 260 },
+    { "id": "m_watchlist", "zone": "content_canvas", "visualType": "pivotTable", "svg": "win_loss_split_bar.dax", "x": 10, "y": 640, "width": 300, "height": 420 },
+    { "id": "m_footer", "zone": "footer_strip", "visualType": "textbox", "x": 10, "y": 1086, "width": 300, "height": 24 }
+  ]
+}

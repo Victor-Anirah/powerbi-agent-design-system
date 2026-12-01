@@ -1,0 +1,16 @@
+{
+  "archetype": "operational_details",
+  "layout": "left_rail",
+  "canvas": { "width": 1280, "height": 720 },
+  "purpose": "Wide 15-to-24-column operational triage and Excel export page. Horizontal scrolling is explicitly permitted here, with Entity ID + DAX SVG Status Pill anchored on the left.",
+  "slots": [
+    { "id": "nav_pages", "zone": "nav_rail", "visualType": "pageNavigator", "x": 12, "y": 110, "width": 174, "height": 260 },
+    { "id": "header_title", "zone": "header_bar", "visualType": "textbox", "x": 212, "y": 18, "width": 480, "height": 52 },
+    { "id": "slicer_bar_1", "zone": "header_bar", "visualType": "slicer", "x": 704, "y": 20, "width": 175, "height": 46 },
+    { "id": "slicer_bar_2", "zone": "header_bar", "visualType": "slicer", "x": 891, "y": 20, "width": 175, "height": 46 },
+    { "id": "slicer_bar_3", "zone": "header_bar", "visualType": "slicer", "x": 1078, "y": 20, "width": 182, "height": 46 },
+    { "id": "summary_strip", "zone": "content_canvas", "visualType": "cardVisual", "note": "Compact 4-callout filtered summary row", "x": 212, "y": 78, "width": 1048, "height": 68 },
+    { "id": "wide_details_table", "zone": "content_canvas", "visualType": "tableEx", "themePreset": "Table Compact", "svg": "status_pill.dax", "x": 212, "y": 158, "width": 1048, "height": 518 },
+    { "id": "footer_notes", "zone": "footer_strip", "visualType": "textbox", "x": 212, "y": 682, "width": 1048, "height": 26 }
+  ]
+}

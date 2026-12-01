@@ -1,0 +1,31 @@
+{
+  "name": "Enterprise Executive Slate",
+  "fontFace": "Segoe UI",
+  "colors": {
+    "primary": "#0F294A",
+    "accent": "#2563EB",
+    "secondary": "#475569",
+    "positive": "#16A34A",
+    "negative": "#DC2626",
+    "warning": "#D97706",
+    "neutral": "#94A3B8",
+    "track": "#E2E8F0",
+    "surface": "#FFFFFF",
+    "canvas": "#F4F7FB",
+    "sidebar": "#0B1F3A",
+    "textPrimary": "#0F172A",
+    "textMuted": "#64748B",
+    "border": "#CBD5E1"
+  },
+  "dataColors": [
+    "#0F294A",
+    "#2563EB",
+    "#0EA5E9",
+    "#64748B",
+    "#16A34A",
+    "#D97706",
+    "#DC2626",
+    "#7C3AED"
+  ],
+  "radius": 8
+}

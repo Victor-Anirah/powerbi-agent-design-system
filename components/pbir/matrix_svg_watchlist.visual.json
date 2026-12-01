@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "watchlist_matrix_01",
+  "position": {
+    "x": 852,
+    "y": 208,
+    "z": 200,
+    "width": 408,
+    "height": 468,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "DimEntity" } },
+                  "Property": "EntityName"
+                }
+              },
+              "queryRef": "DimEntity.EntityName"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Status Pill SVG"
+                }
+              },
+              "queryRef": "_Measures.Status Pill SVG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Win Loss Split Bar SVG"
+                }
+              },
+              "queryRef": "_Measures.Win Loss Split Bar SVG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Actual Value"
+                }
+              },
+              "queryRef": "_Measures.Actual Value"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                "Property": "Variance vs Target"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "_blueprintNotes": {
+    "sortingRule": "Sorted Ascending by Variance vs Target so the worst-performing stores/agents surface at the top.",
+    "drillThrough": "Right-click any EntityName row to drill through to the Entity Detail page."
+  }
+}

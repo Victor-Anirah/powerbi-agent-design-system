@@ -1,0 +1,29 @@
+// ============================================================================
+// COMPONENT: KPI Loading / Progress Bar (Token-Aware DAX SVG)
+// USAGE: New Card visual (Image slot) or Table/Matrix column
+// DATA CATEGORY: ImageUrl
+// ============================================================================
+KPI Progress Bar SVG =
+VAR _PctRaw = DIVIDE([Actual Value], [Target Value], 0)
+VAR _PctClamped = MIN(MAX(_PctRaw, 0), 1)
+VAR _Width = 140
+VAR _Height = 20
+VAR _BarWidth = ROUND(_PctClamped * 96, 1)
+VAR _FillColor =
+    SWITCH(
+        TRUE(),
+        _PctRaw >= 1.0, [Token Positive],
+        _PctRaw >= 0.8, [Token Accent],
+        _PctRaw >= 0.6, [Token Warning],
+        [Token Negative]
+    )
+VAR _TrackColor = [Token Track]
+VAR _TextColor = [Token Text]
+VAR _Label = FORMAT(_PctRaw, "0%")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='" & _Width & "' height='" & _Height & "' viewBox='0 0 " & _Width & " " & _Height & "'>" &
+    "<rect x='0' y='5' width='96' height='10' rx='5' fill='" & _TrackColor & "'/>" &
+    "<rect x='0' y='5' width='" & _BarWidth & "' height='10' rx='5' fill='" & _FillColor & "'/>" &
+    "<text x='102' y='13.5' font-family='Segoe UI, sans-serif' font-size='10' font-weight='600' fill='" & _TextColor & "'>" & _Label & "</text>" &
+"</svg>"

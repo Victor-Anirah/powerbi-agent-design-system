@@ -1,0 +1,52 @@
+{
+  "left_rail": {
+    "description": "1280x720 enterprise canvas with dark left navigation rail (~15.5% width) and rounded light content canvas (~84.5% width).",
+    "canvas": { "width": 1280, "height": 720 },
+    "gutter": 12,
+    "zones": {
+      "nav_rail": { "x": 12, "y": 110, "width": 174, "height": 540 },
+      "header_bar": { "x": 212, "y": 18, "width": 1048, "height": 52 },
+      "content_canvas": { "x": 212, "y": 78, "width": 1048, "height": 598 },
+      "footer_strip": { "x": 212, "y": 682, "width": 1048, "height": 26 }
+    }
+  },
+  "top_header": {
+    "description": "1280x720 canvas with horizontal top navigation bar and full-width content area.",
+    "canvas": { "width": 1280, "height": 720 },
+    "gutter": 12,
+    "zones": {
+      "nav_rail": { "x": 16, "y": 12, "width": 1248, "height": 48 },
+      "header_bar": { "x": 16, "y": 68, "width": 1248, "height": 44 },
+      "content_canvas": { "x": 16, "y": 120, "width": 1248, "height": 558 },
+      "footer_strip": { "x": 16, "y": 684, "width": 1248, "height": 26 }
+    }
+  },
+  "full_canvas": {
+    "description": "1280x720 full-bleed analytical canvas with top title bar and bottom provenance footer.",
+    "canvas": { "width": 1280, "height": 720 },
+    "gutter": 12,
+    "zones": {
+      "nav_rail": null,
+      "header_bar": { "x": 16, "y": 14, "width": 1248, "height": 50 },
+      "content_canvas": { "x": 16, "y": 72, "width": 1248, "height": 606 },
+      "footer_strip": { "x": 16, "y": 684, "width": 1248, "height": 26 }
+    }
+  },
+  "mobile": {
+    "description": "Power BI Mobile vertical stack (320px logical width). Prioritize top 3 KPI cards and 1 primary chart.",
+    "canvas": { "width": 320, "height": 1120 },
+    "gutter": 10,
+    "zones": {
+      "content_canvas": { "x": 10, "y": 10, "width": 300, "height": 1070 },
+      "footer_strip": { "x": 10, "y": 1086, "width": 300, "height": 24 }
+    }
+  },
+  "tooltip": {
+    "description": "Compact 320x240 hover tooltip page canvas.",
+    "canvas": { "width": 320, "height": 240 },
+    "gutter": 8,
+    "zones": {
+      "tooltip_canvas": { "x": 8, "y": 8, "width": 304, "height": 224 }
+    }
+  }
+}

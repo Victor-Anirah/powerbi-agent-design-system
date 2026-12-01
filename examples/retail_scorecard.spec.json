@@ -1,0 +1,97 @@
+{
+  "reportName": "Executive_Retail_Scorecard",
+  "layout": "left_rail",
+  "backgroundImage": null,
+  "brandFile": "tokens/brand.example.json",
+  "slicerDrawer": true,
+  "fieldParameters": [
+    { "label": "Revenue", "measure": "_Measures.Total Revenue" },
+    { "label": "Win Rate", "measure": "_Measures.Win Rate" },
+    { "label": "Gross Margin", "measure": "_Measures.Gross Margin" },
+    { "label": "Variance vs Target", "measure": "_Measures.Variance vs Target" }
+  ],
+  "provenance": {
+    "refreshMeasure": "_Measures.Last Refresh",
+    "definition": "Win Rate = Closed Won / (Closed Won + Closed Lost)",
+    "exclusions": "Excludes cancelled orders and internal test accounts."
+  },
+  "pages": [
+    {
+      "id": "exec_summary",
+      "displayName": "Executive Summary",
+      "archetype": "executive_summary",
+      "title": "Executive Performance Overview",
+      "subtitle": "Revenue, target attainment, and stores requiring immediate action",
+      "bindings": {
+        "slicer_period": { "entity": "DimDate", "property": "YearMonth", "kind": "Column" },
+        "slicer_segment": { "entity": "DimRegion", "property": "RegionName", "kind": "Column" },
+        "kpi_1": { "entity": "_Measures", "property": "Total Revenue", "svg": "KPI Progress Bar SVG" },
+        "kpi_2": { "entity": "_Measures", "property": "Win Rate", "svg": "KPI Progress Bar SVG" },
+        "kpi_3": { "entity": "_Measures", "property": "Gross Margin", "svg": "KPI Progress Bar SVG" },
+        "kpi_4": { "entity": "_Measures", "property": "At Risk Stores", "svg": "KPI Progress Bar SVG" },
+        "primary_trend": { "axis": "DimDate.YearMonth", "values": ["_Measures.Total Revenue", "_Measures.Target Revenue"] },
+        "driver_breakdown": { "axis": "DimRegion.RegionName", "values": ["_Measures.Variance vs Target"] },
+        "watchlist_matrix": {
+          "rows": ["DimStore.StoreName"],
+          "values": ["_Measures.Status Pill SVG", "_Measures.Win Loss Split Bar SVG", "_Measures.Total Revenue"],
+          "sortBy": "_Measures.Variance vs Target",
+          "sortDirection": "Ascending"
+        }
+      }
+    },
+    {
+      "id": "ops_details",
+      "displayName": "Operational Details",
+      "archetype": "operational_details",
+      "title": "Store Operational Ledger",
+      "subtitle": "Complete exportable detail table with left-anchored status indicators",
+      "bindings": {
+        "slicer_bar_1": { "entity": "DimDate", "property": "YearMonth", "kind": "Column" },
+        "slicer_bar_2": { "entity": "DimRegion", "property": "RegionName", "kind": "Column" },
+        "slicer_bar_3": { "entity": "DimStore", "property": "ManagerName", "kind": "Column" },
+        "summary_strip": { "values": ["_Measures.Total Revenue", "_Measures.Win Rate", "_Measures.Variance vs Target"] },
+        "wide_details_table": {
+          "columns": [
+            "DimStore.StoreID",
+            "DimStore.StoreName",
+            "_Measures.Status Pill SVG",
+            "_Measures.Win Loss Split Bar SVG",
+            "_Measures.Total Revenue",
+            "_Measures.Target Revenue",
+            "_Measures.Variance vs Target",
+            "DimStore.ManagerName",
+            "DimRegion.RegionName"
+          ]
+        }
+      }
+    },
+    {
+      "id": "store_drillthrough",
+      "displayName": "Store Deep Dive",
+      "archetype": "drillthrough_entity",
+      "drillThroughField": "DimStore.StoreName",
+      "title": "Store Performance Deep Dive",
+      "subtitle": "Selected store vs peer benchmark and underlying transactions",
+      "bindings": {
+        "entity_banner": { "entity": "DimStore", "property": "StoreName", "kind": "Column" },
+        "benchmark_kpis": { "values": ["_Measures.Total Revenue", "_Measures.Variance Bullet Bar SVG"] },
+        "entity_trend": { "axis": "DimDate.YearMonth", "values": ["_Measures.Total Revenue", "_Measures.Peer Avg Revenue"] },
+        "entity_mix": { "axis": "DimProduct.Category", "values": ["_Measures.Variance vs Target"] },
+        "entity_transactions": {
+          "columns": ["FactSales.OrderID", "DimDate.Date", "DimProduct.ProductName", "_Measures.Total Revenue", "_Measures.Win Loss Split Bar SVG"]
+        }
+      }
+    },
+    {
+      "id": "store_tooltip",
+      "displayName": "Store Hover Tooltip",
+      "archetype": "tooltip_entity",
+      "bindings": {
+        "tt_header": { "entity": "DimStore", "property": "StoreName", "kind": "Column" },
+        "tt_kpi_actual": { "entity": "_Measures", "property": "Total Revenue" },
+        "tt_kpi_winrate": { "entity": "_Measures", "property": "Win Rate" },
+        "tt_spark_trend": { "axis": "DimDate.YearMonth", "values": ["_Measures.Total Revenue"] }
+      }
+    }
+  ]
+}

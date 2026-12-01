@@ -1,0 +1,17 @@
+# Compiled outputs and local builds
+dist/
+__pycache__/
+*.py[cod]
+
+# Local/private brand assets (never commit employer logos or internal specs)
+local/
+*.local.json
+backgrounds/private/
+
+# Internal multi-agent review log (kept local, not pushed to public GitHub)
+AGENT_REVIEW_LOG.md
+
+# Secrets and OS files
+.env
+.DS_Store
+Thumbs.db

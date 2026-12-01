@@ -1,0 +1,28 @@
+// ============================================================================
+// COMPONENT: Status / Health Pill Badge (Token-Aware DAX SVG)
+// USAGE: Left-most indicator column on Watchlists and wide 24-col Details tables
+// DATA CATEGORY: ImageUrl
+// ============================================================================
+Status Pill SVG =
+VAR _Score = DIVIDE([Actual Value], [Target Value], 0)
+VAR _Label =
+    SWITCH(
+        TRUE(),
+        _Score >= 1.0, "ON TRACK",
+        _Score >= 0.85, "WATCH",
+        "AT RISK"
+    )
+VAR _Fg =
+    SWITCH(
+        TRUE(),
+        _Score >= 1.0, [Token Positive],
+        _Score >= 0.85, [Token Warning],
+        [Token Negative]
+    )
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='78' height='20' viewBox='0 0 78 20'>" &
+    "<rect x='1' y='2' width='76' height='16' rx='8' fill='" & _Fg & "' fill-opacity='0.14' stroke='" & _Fg & "' stroke-width='1'/>" &
+    "<circle cx='12' cy='10' r='3' fill='" & _Fg & "'/>" &
+    "<text x='20' y='13.2' font-family='Segoe UI, sans-serif' font-size='8.5' font-weight='700' fill='" & _Fg & "'>" & _Label & "</text>" &
+"</svg>"
