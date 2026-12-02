@@ -81,7 +81,7 @@
       "subtitle": "Selected store vs peer benchmark and underlying transactions",
       "bindings": {
         "entity_banner": { "entity": "DimStore", "property": "StoreName", "kind": "Column" },
-        "benchmark_kpis": { "values": ["_Measures.Total Revenue", "_Measures.Variance Bullet Bar SVG"] },
+        "benchmark_kpis": { "values": ["_Measures.Total Revenue", "_Measures.Target Revenue", "_Measures.Variance vs Target", "_Measures.Win Rate"] },
         "entity_trend": { "axis": "DimDate.YearMonth", "values": ["_Measures.Total Revenue", "_Measures.Peer Avg Revenue"] },
         "entity_mix": { "axis": "DimProduct.Category", "values": ["_Measures.Variance vs Target"] },
         "entity_transactions": {

@@ -128,6 +128,12 @@ def build_theme(brand: dict) -> dict:
     }
 
 
+def hex_to_rgb_css(hex_val: str) -> str:
+    h = hex_val.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return f"rgb({r},{g},{b})"
+
+
 def build_tmdl_tokens(brand: dict) -> str:
     c = brand["colors"]
     token_map = [
@@ -156,8 +162,8 @@ def build_tmdl_tokens(brand: dict) -> str:
         ""
     ]
     for name, hex_val in token_map:
-        encoded = hex_val.replace("#", "%23")
-        lines.append(f"\tmeasure '{name}' = \"{encoded}\"")
+        rgb_val = hex_to_rgb_css(hex_val)
+        lines.append(f"\tmeasure '{name}' = \"{rgb_val}\"")
         lines.append("\t\tdisplayFolder: Design Tokens (SVG)")
         lines.append("")
         lines.append(f"\tmeasure '{name} Hex' = \"{hex_val}\"")

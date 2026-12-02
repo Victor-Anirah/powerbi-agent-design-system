@@ -137,6 +137,11 @@ def build_visual_json(slot: dict, pos: dict, page_spec: dict, provenance: dict, 
             projs.append(field_projection(v, "Measure"))
         if projs:
             visual_obj["query"] = {"queryState": {"Data": {"projections": projs}}}
+        if pos["height"] <= 72:
+            visual_obj["objects"] = {
+                "value": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "14D"}}}}}],
+                "label": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "8D"}}}}}]
+            }
     elif vtype == "slicer" and binding:
         ref = f"{binding['entity']}.{binding['property']}"
         visual_obj["query"] = {"queryState": {"Values": {"projections": [field_projection(ref, "Column")]}}}
