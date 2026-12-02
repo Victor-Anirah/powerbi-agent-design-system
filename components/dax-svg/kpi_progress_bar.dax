@@ -12,7 +12,7 @@ VAR _PctRaw = IF(OR(ISBLANK(_Target), _Target = 0), BLANK(), DIVIDE([Actual Valu
 VAR _PctClamped = MIN(MAX(_PctRaw, 0), 1)
 VAR _Width = 140
 VAR _Height = 20
-VAR _BarWidthStr = FORMAT(ROUND(_PctClamped * 96, 1), "0.#", "en-US")
+VAR _BarWidthStr = FORMAT(ROUND(_PctClamped * 96, 1), "0.0", "en-US")
 VAR _FillColor =
     SWITCH(
         TRUE(),

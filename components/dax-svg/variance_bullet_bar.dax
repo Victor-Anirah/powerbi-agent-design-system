@@ -14,8 +14,8 @@ VAR _MaxScale = MAX(MAXX(ALLSELECTED('DimEntity'[EntityName]), MAX(MAX([Actual V
 VAR _BarMaxW = 105
 VAR _ActualW = MAX(ROUND(DIVIDE(MAX(_Actual, 0), _MaxScale, 0) * _BarMaxW, 1), 0)
 VAR _TargetX = MIN(MAX(ROUND(DIVIDE(_Target, _MaxScale, 0) * _BarMaxW, 1), 0), _BarMaxW)
-VAR _ActualWStr = FORMAT(_ActualW, "0.#", "en-US")
-VAR _TargetXStr = FORMAT(_TargetX, "0.#", "en-US")
+VAR _ActualWStr = FORMAT(_ActualW, "0.0", "en-US")
+VAR _TargetXStr = FORMAT(_TargetX, "0.0", "en-US")
 VAR _IsGood = _Actual >= _Target
 VAR _VarColor = IF(_IsGood, [Token Positive], [Token Negative])
 VAR _Primary = [Token Primary]

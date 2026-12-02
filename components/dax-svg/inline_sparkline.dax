@@ -33,7 +33,7 @@ VAR _Points =
         _Periods,
         VAR _X = _Pad + DIVIDE([@Rank] - 1, MAX(_Count - 1, 1)) * (_W - 2 * _Pad)
         VAR _Y = IF(_Range = 0, _H / 2, (_H - _Pad) - DIVIDE([@Val] - _MinVal, _Range) * (_H - 2 * _Pad))
-        RETURN FORMAT(ROUND(_X, 1), "0.#", "en-US") & "," & FORMAT(ROUND(_Y, 1), "0.#", "en-US"),
+        RETURN FORMAT(ROUND(_X, 1), "0.0", "en-US") & "," & FORMAT(ROUND(_Y, 1), "0.0", "en-US"),
         "%20",
         [@Rank], ASC
     )
@@ -41,7 +41,7 @@ VAR _LastVal = MAXX(FILTER(_Periods, [@Rank] = _Count), [@Val])
 VAR _FirstVal = MAXX(FILTER(_Periods, [@Rank] = 1), [@Val])
 VAR _LineColor = IF(_LastVal >= _FirstVal, [Token Positive], [Token Negative])
 VAR _LastY = IF(_Range = 0, _H / 2, (_H - _Pad) - DIVIDE(_LastVal - _MinVal, _Range) * (_H - 2 * _Pad))
-VAR _LastYStr = FORMAT(ROUND(_LastY, 1), "0.#", "en-US")
+VAR _LastYStr = FORMAT(ROUND(_LastY, 1), "0.0", "en-US")
 RETURN
 IF(
     _Count < 2,
